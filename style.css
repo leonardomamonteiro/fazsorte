@@ -1,0 +1,574 @@
+/* ============================================
+   LOTERIAS BRASILEIRAS — style.css
+   ============================================ */
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #13131c;
+  --surface2: #1c1c2e;
+  --border: rgba(255,255,255,0.07);
+  --accent: #f5c518;
+  --accent2: #ff6b35;
+  --accent3: #00d4aa;
+  --text: #f0f0f8;
+  --text-muted: #7a7a9a;
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(245,197,24,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,212,170,0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 3rem 0 2.5rem;
+  position: relative;
+}
+
+.site-logo {
+  display: block;
+  margin: 0 auto 1.2rem;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(245,197,24,0.2), 0 8px 32px rgba(0,0,0,0.5);
+  filter: drop-shadow(0 0 16px rgba(245,197,24,0.25));
+}
+
+.logo-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  border: 1px solid rgba(245,197,24,0.3);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  margin-bottom: 1.2rem;
+  background: rgba(245,197,24,0.05);
+}
+
+h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  letter-spacing: 0.05em;
+  line-height: 0.95;
+  background: linear-gradient(135deg, #f5c518 0%, #ff6b35 60%, #f5c518 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ── Category Labels ── */
+.cat-label {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin: 1.8rem 0 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cat-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Lottery Grid ── */
+.lottery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+
+.lottery-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.lottery-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+  border-radius: var(--radius);
+}
+
+.lottery-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
+.lottery-card:hover::before { opacity: 1; }
+
+.lottery-card.active {
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 2px var(--c1), 0 20px 40px rgba(0,0,0,0.4);
+}
+.lottery-card.active::before { opacity: 1; }
+
+/* Card accent colors */
+.lottery-card[data-id="megasena"]   { --c1: #209869; --c2: #0d5c3f; }
+.lottery-card[data-id="megasena"]::before   { background: linear-gradient(135deg, rgba(32,152,105,0.12), transparent); }
+
+.lottery-card[data-id="lotofacil"]  { --c1: #9b2fc5; --c2: #5c1a78; }
+.lottery-card[data-id="lotofacil"]::before  { background: linear-gradient(135deg, rgba(155,47,197,0.12), transparent); }
+
+.lottery-card[data-id="quina"]      { --c1: #3b73c8; --c2: #1e3f73; }
+.lottery-card[data-id="quina"]::before      { background: linear-gradient(135deg, rgba(59,115,200,0.12), transparent); }
+
+.lottery-card[data-id="lotomania"]  { --c1: #f5a623; --c2: #8a5e14; }
+.lottery-card[data-id="lotomania"]::before  { background: linear-gradient(135deg, rgba(245,166,35,0.12), transparent); }
+
+.lottery-card[data-id="duplasena"]  { --c1: #e03e3e; --c2: #7a1c1c; }
+.lottery-card[data-id="duplasena"]::before  { background: linear-gradient(135deg, rgba(224,62,62,0.12), transparent); }
+
+.lottery-card[data-id="milionaria"] { --c1: #00bcd4; --c2: #005f6b; }
+.lottery-card[data-id="milionaria"]::before { background: linear-gradient(135deg, rgba(0,188,212,0.12), transparent); }
+
+.lottery-card[data-id="diasorte"]   { --c1: #ff9800; --c2: #7a4800; }
+.lottery-card[data-id="diasorte"]::before   { background: linear-gradient(135deg, rgba(255,152,0,0.12), transparent); }
+
+.lottery-card[data-id="supersete"]  { --c1: #8bc34a; --c2: #3d6121; }
+.lottery-card[data-id="supersete"]::before  { background: linear-gradient(135deg, rgba(139,195,74,0.12), transparent); }
+
+.lottery-card[data-id="loteca"]     { --c1: #607d8b; --c2: #2c3e50; }
+.lottery-card[data-id="loteca"]::before     { background: linear-gradient(135deg, rgba(96,125,139,0.12), transparent); }
+
+.lottery-card[data-id="timemania"]  { --c1: #d32f2f; --c2: #6a0000; }
+.lottery-card[data-id="timemania"]::before  { background: linear-gradient(135deg, rgba(211,47,47,0.12), transparent); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.card-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  background: rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.card-name {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  color: var(--c1, var(--accent));
+  position: relative;
+  z-index: 1;
+}
+
+.card-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.card-badge {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  color: var(--c1, var(--accent));
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Config Panel ── */
+.config-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  display: none;
+  animation: slideIn 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.config-panel.visible { display: block; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.config-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.config-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.config-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  min-width: 140px;
+}
+
+.slider-wrap {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+input[type="range"] {
+  flex: 1;
+  appearance: none;
+  height: 4px;
+  border-radius: 100px;
+  background: var(--surface2);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(245,197,24,0.2);
+  transition: box-shadow 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 6px rgba(245,197,24,0.2);
+}
+
+.slider-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 30px;
+  text-align: center;
+}
+
+/* ── Generate Button ── */
+.generate-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: linear-gradient(135deg, #f5c518, #ff6b35);
+  border: none;
+  border-radius: 12px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: #0a0a0f;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.generate-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.2s;
+}
+
+.generate-btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,197,24,0.35); }
+.generate-btn:active { transform: translateY(0); }
+
+/* ── Result Section ── */
+.result-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: none;
+  animation: slideIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.result-section.visible { display: block; }
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.result-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.result-name { color: var(--accent); }
+
+.copy-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 0.45rem 1rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Number Balls ── */
+.numbers-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.ball {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0a0a0f;
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  flex-shrink: 0;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  to   { opacity: 1; transform: scale(1)   rotate(0deg); }
+}
+
+.ball-divider {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  padding: 0 0.3rem;
+  text-transform: uppercase;
+}
+
+/* Special ball types */
+.trevo-ball {
+  background: linear-gradient(135deg, #00bcd4, #004d57) !important;
+  color: white !important;
+}
+
+.mes-ball {
+  width: auto !important;
+  padding: 0 1rem;
+  border-radius: 26px !important;
+  font-size: 0.75rem !important;
+  background: linear-gradient(135deg, #ff9800, #7a4800) !important;
+  color: white !important;
+}
+
+.time-ball {
+  width: auto !important;
+  padding: 0 1rem;
+  border-radius: 26px !important;
+  font-size: 0.7rem !important;
+  background: linear-gradient(135deg, #d32f2f, #6a0000) !important;
+  color: white !important;
+  text-align: center;
+}
+
+.football-result {
+  width: auto !important;
+  padding: 0 0.8rem;
+  border-radius: 8px !important;
+  font-size: 0.7rem !important;
+  color: white !important;
+  text-align: center;
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.win  { background: linear-gradient(135deg, #209869, #0d5c3f) !important; }
+.draw { background: linear-gradient(135deg, #f5a623, #8a5e14) !important; }
+.loss { background: linear-gradient(135deg, #e03e3e, #7a1c1c) !important; }
+
+/* Super Sete columns */
+.supersete-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.col-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* Section labels */
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  padding-left: 0.2rem;
+}
+
+/* ── History ── */
+.history-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.history-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+.history-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0.8rem;
+  background: var(--surface2);
+  border-radius: 8px;
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.history-nums { color: var(--text); }
+
+.clear-hist {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.7rem;
+  background: transparent;
+  border: 1px solid rgba(224,62,62,0.3);
+  border-radius: 6px;
+  color: rgba(224,62,62,0.7);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  float: right;
+  margin-bottom: 0.5rem;
+}
+
+.clear-hist:hover { border-color: #e03e3e; color: #e03e3e; }
+
+.no-history {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 0.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+  .ball { width: 44px; height: 44px; font-size: 0.85rem; }
+  .config-row { flex-direction: column; align-items: flex-start; }
+  .slider-wrap { width: 100%; }
+}

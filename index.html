@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faz Sorte</title>
+
+  <!-- Favicon (ícone na aba do navegador) -->
+  <link rel="icon" type="image/png" href="Logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Cabeçalho -->
+    <header>
+      <img src="Logo.png" alt="Logo Faz Sorte" class="site-logo">
+      <h1>Faz Sorte</h1>
+      <p class="subtitle">Escolha sua loteria e gere números aleatórios</p>
+    </header>
+
+    <!-- Loterias numéricas -->
+    <div class="cat-label">Prognósticos Numéricos</div>
+    <div class="lottery-grid" id="grid-num"></div>
+
+    <!-- Loterias esportivas -->
+    <div class="cat-label">Prognósticos Esportivos</div>
+    <div class="lottery-grid" id="grid-esp"></div>
+
+    <!-- Painel de configuração -->
+    <div class="config-panel" id="configPanel">
+      <div class="config-title" id="configTitle">⚙ Configurações</div>
+      <div id="configContent"></div>
+      <button class="generate-btn" onclick="generateNumbers()">🎲 SORTEAR NÚMEROS</button>
+    </div>
+
+    <!-- Seção de resultado -->
+    <div class="result-section" id="resultSection">
+      <div class="result-header">
+        <div class="result-title">
+          Resultado — <span class="result-name" id="resultName"></span>
+        </div>
+        <button class="copy-btn" onclick="copyNumbers()">📋 Copiar</button>
+      </div>
+
+      <div id="numbersDisplay"></div>
+
+      <div class="history-section" id="historySection">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="history-title">Histórico de Sorteios</div>
+          <button class="clear-hist" onclick="clearHistory()">✕ Limpar</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </div>
+
+  </div><!-- /.wrap -->
+
+  <!-- JavaScript externo -->
+  <script src="script.js"></script>
+
+</body>
+</html>
